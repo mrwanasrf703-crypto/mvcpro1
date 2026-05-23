@@ -1,0 +1,303 @@
+﻿@model List<Player>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Players Table</title>
+
+    @* <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"> *@
+
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            body
+
+        {
+            font-family: system-ui, sans-serif;
+            background: #f5f5f0;
+            color: #1a1a18;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+
+        .wrap {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hdr {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+            .hdr h2 {
+                font-size: 20px;
+                font-weight: 500;
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+                .hdr h2 i {
+                    font-size: 22px;
+                    color: #378ADD;
+                }
+
+            .hdr p {
+                font-size: 13px;
+                color: #5F5E5A;
+                margin-top: 3px;
+            }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .stat {
+            background: #ebebE4;
+            border-radius: 8px;
+            padding: .7rem .9rem;
+        }
+
+        .stat-l {
+            font-size: 11px;
+            color: #888780;
+            margin-bottom: 3px;
+        }
+
+        .stat-v {
+            font-size: 19px;
+            font-weight: 500;
+        }
+
+        .ctrls {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+
+            .ctrls input,
+            .ctrls select {
+                padding: 6px 10px;
+                font-size: 13px;
+                border: 0.5px solid #aaa;
+                border-radius: 8px;
+                background: #fff;
+                color: #1a1a18;
+                outline: none;
+            }
+
+            .ctrls input {
+                flex: 1;
+                min-width: 130px;
+            }
+
+                .ctrls input:focus,
+                .ctrls select:focus {
+                    box-shadow: 0 0 0 2px #B5D4F4;
+                }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            table-layout: fixed;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 0.5px solid #ddd;
+        }
+
+        th {
+            padding: 9px 10px;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 500;
+            color: #888;
+            border-bottom: 1px solid #ddd;
+        }
+
+        td {
+            padding: 9px 10px;
+            border-bottom: 0.5px solid #eee;
+            vertical-align: middle;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover td {
+            background: #f9f9f6;
+        }
+
+        .av {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 500;
+            flex-shrink: 0;
+            background: #E6F1FB;
+            color: #0C447C;
+        }
+
+        .nc {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .sh {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 500;
+            background: #E6F1FB;
+            color: #0C447C;
+        }
+
+        .nb {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 500;
+            background: #EAF3DE;
+            color: #27500A;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="wrap">
+
+        <div class="hdr">
+            <div>
+                <h2>
+                    <i class="ti ti-shirt-sport"></i>
+                    Players table
+                </h2>
+
+                <p>
+                    @Model.Count players
+                </p>
+            </div>
+        </div>
+
+        <div class="stats">
+
+            <div class="stat">
+                <div class="stat-l">Players</div>
+                <div class="stat-v">@Model.Count</div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-l">Clubs</div>
+                <div class="stat-v">
+                    @Model.Select(x => x.Club).Distinct().Count()
+                </div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-l">Avg age</div>
+                <div class="stat-v">
+                    @Convert.ToInt32(Model.Average(x => x.Age))
+                </div>
+            </div>
+
+        </div>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Player</th>
+                    <th>Shirt</th>
+                    <th>Club</th>
+                    <th>Age</th>
+                    <th>Nationality</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                @foreach (var p in Model)
+                {
+                    <tr>
+
+                        <td style="color:#aaa;font-size:12px">
+                            @p.PlayerId
+                        </td>
+
+                        <td>
+                            <div class="nc">
+
+                                <div class="av">
+                                    @p.FullName.Substring(0, 1)
+                                </div>
+
+                                @p.FullName
+
+                            </div>
+                        </td>
+
+                        <td>
+                            <span class="sh">
+                                @p.ShirtNumber
+                            </span>
+                        </td>
+
+                        <td style="color:#888">
+                            @p.Club
+                        </td>
+
+                        <td>
+                            @p.Age
+                        </td>
+
+                        <td>
+                            <span class="nb">
+                                @p.Nationality
+                            </span>
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</body>
+</html>

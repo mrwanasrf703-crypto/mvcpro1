@@ -1,0 +1,13 @@
+﻿@model WebApplication16.Models.Player
+
+<form method="post" action="/ShowController1/Edit">
+    <input type="hidden" name="PlayerId" value="@Model.PlayerId" />
+
+    <input type="text" name="FullName" value="@Model.FullName" />
+    <input type="number" name="ShirtNumber" value="@Model.ShirtNumber" />
+    <input type="text" name="Club" value="@Model.Club" />
+    <input type="number" name="Age" value="@Model.Age" />
+    <input type="text" name="Nationality" value="@Model.Nationality" />
+
+    <button type="submit">Save</button>
+</form>
